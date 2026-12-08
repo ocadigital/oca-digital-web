@@ -33,7 +33,7 @@ const MaturityTestCta = () => (
               style={{ marginLeft: `${(n - 1) * 20}px` }}
             >
               <span
-                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-[#0A0A10]"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-[#141414]"
                 style={{ backgroundColor: LEVELS[n].color }}
                 aria-hidden="true"
               >

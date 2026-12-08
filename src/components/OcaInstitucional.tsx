@@ -6,6 +6,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { supabase } from '@/integrations/supabase/client';
 import { getCaseBySlug, type CaseStudy } from '@/data/cases';
+import IconeOca from '@/components/IconeOca';
 import { metodologia, pilares, type PilarId } from '@/data/oca';
 
 /** Os 3 pilares da OCA com o(s) pilar(es) deste serviço em destaque. */
@@ -54,7 +55,7 @@ export const Metodologia = () => (
       {metodologia.map((m) => (
         <li key={m.fase}>
           <Card className="h-full p-5 bg-card border-border/50">
-            <div className="text-3xl mb-3" aria-hidden="true">{m.icone}</div>
+            <IconeOca nome={m.icone} size={64} className="mb-3" />
             <h3 className="font-bold text-lg mb-2 text-foreground">{m.fase}</h3>
             <p className="text-muted-foreground text-sm leading-relaxed">{m.descricao}</p>
           </Card>

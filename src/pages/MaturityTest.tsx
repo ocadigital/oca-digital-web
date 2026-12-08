@@ -402,7 +402,7 @@ const Intro = ({ onStart, headingRef }: { onStart: () => void; headingRef: Headi
         ).map(([n]) => (
           <li key={n} className="flex items-center justify-between gap-4 px-4 py-2.5">
             <span className="text-foreground">
-              <span className="font-semibold" style={{ color: LEVELS[n].color }}>
+              <span className="font-semibold text-primary">
                 Nível {n}
               </span>{' '}
               {LEVELS[n].name}
@@ -762,7 +762,7 @@ const Result = ({
           O resultado de {profile.name.split(' ')[0]}
         </p>
         <h1 ref={headingRef} tabIndex={-1} className="outline-none">
-          <span className="block text-6xl font-bold mb-2" style={{ color: info.color }}>
+          <span className="block text-6xl font-bold mb-2 text-primary">
             Nível {level}
             <span className="text-2xl text-muted-foreground font-medium"> de 5</span>
           </span>

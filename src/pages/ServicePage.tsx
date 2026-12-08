@@ -16,7 +16,9 @@ import {
 } from '@/components/ui/breadcrumb';
 import ServiceLeadModal, { type ServicoSelecionado } from '@/components/ServiceLeadModal';
 import { getServicoBySlug, servicos } from '@/data/servicos';
+import IconeOca, { iconeDoServico } from '@/components/IconeOca';
 import Clients from '@/components/Clients';
+import { OcaOneBloco } from '@/components/OcaOne';
 import { EsteiraRelacionados, FundadorResumo, Metodologia, PilaresDoServico } from '@/components/OcaInstitucional';
 import { pilaresDoServico, postsDoServico } from '@/data/oca';
 import { abrirWhatsapp } from '@/lib/whatsapp';
@@ -63,6 +65,7 @@ const ServicePage = () => {
         </Breadcrumb>
 
         <header className="mb-12">
+          {iconeDoServico[s.slug] && <IconeOca nome={iconeDoServico[s.slug]} size={88} className="!block mb-6" />}
           <span className="text-sm font-semibold uppercase tracking-wider text-primary">{s.nome}</span>
           <h1 className="text-4xl md:text-5xl font-bold text-foreground mt-3 mb-5 text-balance">{s.h1}</h1>
           <p className="text-xl text-muted-foreground leading-relaxed max-w-3xl">{s.intro}</p>
@@ -149,6 +152,8 @@ const ServicePage = () => {
             </Card>
           </section>
         )}
+
+        {s.slug === 'crm-imobiliario' && <OcaOneBloco />}
 
         <section className="mb-14">
           <h2 className="text-2xl font-bold text-foreground mb-6">Perguntas frequentes</h2>

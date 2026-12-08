@@ -2,10 +2,10 @@ import { DIMENSIONS, LEVELS, type Level, type TestResult } from '@/data/maturity
 
 const W = 1080;
 const H = 1920;
-const INK = '#0A0A10';
-const PAPER = '#F3F3F7';
-const MUTED = '#9C9CB0';
-const VIOLET = '#B58BFA';
+const INK = '#141414';
+const PAPER = '#FFFFFF';
+const MUTED = '#C9C4B8';
+const AREIA = '#D0C7AB';
 
 const loadImage = (src: string) =>
   new Promise<HTMLImageElement | null>((resolve) => {
@@ -18,7 +18,7 @@ const loadImage = (src: string) =>
 const glow = (ctx: CanvasRenderingContext2D, x: number, y: number, r: number, color: string) => {
   const g = ctx.createRadialGradient(x, y, 0, x, y, r);
   g.addColorStop(0, color);
-  g.addColorStop(1, 'rgba(10,10,16,0)');
+  g.addColorStop(1, 'rgba(20,20,20,0)');
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
 };
@@ -40,8 +40,8 @@ export async function renderShareCard(result: TestResult): Promise<Blob> {
 
   ctx.fillStyle = INK;
   ctx.fillRect(0, 0, W, H);
-  glow(ctx, 900, 260, 760, 'rgba(155,90,246,0.38)');
-  glow(ctx, 120, 1700, 700, 'rgba(80,137,251,0.24)');
+  glow(ctx, 900, 260, 760, 'rgba(107,84,54,0.45)');
+  glow(ctx, 120, 1700, 700, 'rgba(59,47,34,0.6)');
 
   const logo = await loadImage('/oca-logo-white.webp');
   if (logo) {
@@ -50,7 +50,7 @@ export async function renderShareCard(result: TestResult): Promise<Blob> {
   }
 
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = VIOLET;
+  ctx.fillStyle = AREIA;
   ctx.font = font(700, 34);
   ctx.fillText('MINHA IMOBILIÁRIA ESTÁ NO', 96, 420);
 
@@ -69,7 +69,7 @@ export async function renderShareCard(result: TestResult): Promise<Blob> {
 
   // barras dos 5 níveis
   for (let i = 1; i <= 5; i++) {
-    ctx.fillStyle = i <= level ? LEVELS[i as Level].color : '#262633';
+    ctx.fillStyle = i <= level ? LEVELS[i as Level].color : '#34312B';
     const x = 96 + (i - 1) * 182;
     ctx.beginPath();
     ctx.roundRect(x, 760, 164, 18, 9);
@@ -93,7 +93,7 @@ export async function renderShareCard(result: TestResult): Promise<Blob> {
     });
     ctx.closePath();
   };
-  ctx.strokeStyle = '#2E2E3D';
+  ctx.strokeStyle = '#3D3930';
   ctx.lineWidth = 2;
   for (let n = 1; n <= 5; n++) {
     path(DIMENSIONS.map(() => n / 5));
@@ -141,7 +141,7 @@ export async function renderShareCard(result: TestResult): Promise<Blob> {
   ctx.fillStyle = MUTED;
   ctx.font = font(500, 38);
   ctx.fillText('Teste de Maturidade grátis, 10 perguntas', 96, 1672);
-  ctx.fillStyle = VIOLET;
+  ctx.fillStyle = AREIA;
   ctx.font = font(700, 42);
   ctx.fillText('ocadigital.com.br/teste-maturidade', 96, 1745);
 

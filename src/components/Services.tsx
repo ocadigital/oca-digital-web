@@ -7,6 +7,7 @@ import { Carousel, CarouselContent, CarouselItem, CarouselNext, CarouselPrevious
 import ServiceLeadModal, { type ServicoSelecionado } from '@/components/ServiceLeadModal';
 import { trackSiteEvent } from '@/lib/formProgress';
 import { Link } from 'react-router-dom';
+import IconeOca, { iconeDoServico } from '@/components/IconeOca';
 
 const Services = () => {
   const services = [
@@ -284,6 +285,7 @@ const Services = () => {
               <CarouselItem key={index} id={`servico-${service.valor}`} className="pl-6 basis-[86%] sm:basis-[70%] md:basis-1/2 lg:basis-1/3">
               <Card className="h-full p-8 card-elevated hover:border-primary/40 flex flex-col">
                 <div className="mb-6">
+                  <IconeOca nome={iconeDoServico[service.slug]} className="mb-5" />
                   <h3 className="text-2xl font-bold mb-2 text-foreground">{service.title}</h3>
                   <p className="text-foreground mb-4">{service.description}</p>
                   <span className="text-muted-foreground">Prazo: {service.duration}</span>

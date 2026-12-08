@@ -1,6 +1,8 @@
+import LogoOca from '@/components/LogoOca';
 import { useParallax } from '@/hooks/use-parallax';
 import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { OcaOneLink } from '@/components/OcaOne';
 
 const Footer = () => {
   const navigate = useNavigate();
@@ -24,28 +26,14 @@ const Footer = () => {
     }
   };
   return (
-    <footer className="relative overflow-hidden bg-secondary text-foreground border-t-2 border-border">
-      {/* Grafismo herdado da identidade original da marca, ver Brand Book cap. 05 */}
-      <div
-        ref={grafismoRef}
-        className="grafismo-oca absolute inset-x-0 -top-[20%] -bottom-[20%] pointer-events-none opacity-[0.06]"
-        style={{
-          backgroundImage: 'url(/patterns/oca-grafismo.webp)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          mixBlendMode: 'screen',
-        }}
-      />
+    <footer className="fundo-escuro relative overflow-hidden bg-background text-foreground">
+      <div className="faixa-oca relative" aria-hidden="true" />
+      {/* Trama do brand book v2 */}
+      <div ref={grafismoRef} className="trama-oca absolute inset-x-0 -top-[20%] -bottom-[20%] pointer-events-none opacity-[0.08]" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="col-span-1 md:col-span-2">
-            <img
-              src="/oca-logo-white.webp"
-              alt="OCA Digital"
-              className="logo-oca h-12 w-auto mb-4"
-              width={333}
-              height={144}
-            />
+            <LogoOca className="!h-14 mb-4" />
             <p className="text-muted-foreground mb-4 max-w-md">
               Especialistas em marketing imobiliário que combinam estratégia, dados e automação 
               para transformar sua operação em uma máquina de conversão.
@@ -117,6 +105,10 @@ const Footer = () => {
           </div>
 
           <div>
+            <h3 className="font-bold mb-4 text-foreground">Sistema</h3>
+            <ul className="space-y-2 text-muted-foreground mb-8">
+              <li><OcaOneLink posicao="rodape" className="hover:text-primary transition-colors">OCA One para imobiliárias</OcaOneLink></li>
+            </ul>
             <h3 className="font-bold mb-4 text-foreground">Conteúdo</h3>
             <ul className="space-y-2 text-muted-foreground">
               <li><Link to="/blog" className="hover:text-primary transition-colors">Blog</Link></li>

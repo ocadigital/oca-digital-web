@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Users, Target, Zap, BarChart3 } from 'lucide-react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import IconeOca from '@/components/IconeOca';
 import { metodologia, pilares } from '@/data/oca';
 
 interface AboutProps {
@@ -116,7 +117,7 @@ const About = ({ asPage = false, summary = false }: AboutProps) => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {methodology.map((phase, index) => (
               <Card key={index} className="p-6 text-center hover:shadow-xl transition-all hover:-translate-y-1 bg-card border-border/50">
-                <div className="text-4xl mb-4">{phase.icon}</div>
+                <IconeOca nome={phase.icon} className="mb-4" />
                 <h4 className="font-bold text-xl mb-3 text-foreground">{phase.phase}</h4>
                 <p className="text-muted-foreground text-sm leading-relaxed">{phase.description}</p>
               </Card>

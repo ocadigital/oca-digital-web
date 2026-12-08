@@ -28,7 +28,7 @@ const ProcessoLead = () => {
       <div className="hidden md:block">
         <div ref={videoRef}>
         <VideoLoop
-          base="/motion/processo-lead-v1"
+          base="/motion/processo-lead-v2"
           width={1600}
           height={700}
           pausaMs={3000}

@@ -70,7 +70,7 @@ const VideoLoop = ({ base, width, height, label, className = '', pausaMs = 2500 
   }, [reduce, pausaMs]);
 
   return (
-    <div className={`relative overflow-hidden bg-[#0A0A10] ${className}`}>
+    <div className={`relative overflow-hidden bg-[#141414] ${className}`}>
       {reduce ? (
         <img src={poster} alt={label} width={width} height={height} className="w-full h-full object-cover" />
       ) : (

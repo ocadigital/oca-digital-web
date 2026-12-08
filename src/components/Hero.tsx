@@ -4,40 +4,16 @@ import { useParallax } from '@/hooks/use-parallax';
 import { abrirWhatsapp } from '@/lib/whatsapp';
 
 const Hero = () => {
-  // Parallax leve: o brilho e o grafismo ficam para trás na rolagem, a animação anda um pouco à frente.
-  const brilhoRef = useParallax<HTMLDivElement>(0.4);
+  // Parallax leve: o grafismo fica para trás na rolagem, a animação anda um pouco à frente.
   const grafismoRef = useParallax<HTMLDivElement>(0.25);
   const motionRef = useParallax<HTMLDivElement>(-0.1);
 
   return (
-    <section id="inicio" className="pt-16 relative overflow-hidden bg-background">
-      {/* Violet glow backdrop */}
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: 'var(--gradient-hero-glow)' }}
-      />
-      <div
-        ref={brilhoRef}
-        className="absolute inset-0 pointer-events-none opacity-40"
-        style={{
-          backgroundImage:
-            'radial-gradient(circle at 20% 80%, hsl(265 90% 45% / 0.25), transparent 40%), radial-gradient(circle at 80% 20%, hsl(250 95% 55% / 0.2), transparent 45%)',
-        }}
-      />
-      {/* Grafismo herdado da identidade original da marca, ver Brand Book cap. 05 */}
-      <div
-        ref={grafismoRef}
-        className="grafismo-oca absolute inset-x-0 -top-[15%] -bottom-[15%] pointer-events-none opacity-[0.08]"
-        style={{
-          backgroundImage: 'url(/patterns/oca-grafismo.webp)',
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          mixBlendMode: 'screen',
-        }}
-      />
+    <section id="inicio" className="fundo-escuro pt-16 relative overflow-hidden bg-background">
+      {/* Trama do brand book v2 */}
+      <div ref={grafismoRef} className="trama-oca absolute inset-x-0 -top-[15%] -bottom-[15%] pointer-events-none opacity-[0.11]" />
 
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-[clamp(1.5rem,calc(9svh-35px),4rem)]">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20 lg:py-[clamp(1.5rem,calc(9svh-35px),4rem)]">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
           <div className="space-y-5">
             <div className="space-y-4">
@@ -84,6 +60,7 @@ const Hero = () => {
         </div>
 
       </div>
+      <div className="faixa-oca relative" aria-hidden="true" />
     </section>
   );
 };

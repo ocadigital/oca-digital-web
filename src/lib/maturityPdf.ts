@@ -24,11 +24,11 @@ interface PdfInput {
 
 type RGB = [number, number, number];
 
-const INK: RGB = [10, 10, 16];
-const TEXT: RGB = [30, 30, 40];
-const MUTED: RGB = [110, 110, 126];
-const TRACK: RGB = [230, 230, 238];
-const PRIMARY: RGB = [155, 90, 246];
+const INK: RGB = [20, 20, 20];
+const TEXT: RGB = [20, 20, 20];
+const MUTED: RGB = [90, 84, 75];
+const TRACK: RGB = [232, 227, 214];
+const PRIMARY: RGB = [107, 84, 54];
 
 const hexToRgb = (hex: string): RGB => {
   const h = hex.replace('#', '');
@@ -100,10 +100,10 @@ export async function downloadMaturityPdf({ name, company, profile, result, answ
   if (logo) doc.addImage(logo, 'PNG', M, 12, 34, 34 * (214 / 666));
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9);
-  ink(PRIMARY);
+  ink([208, 199, 171]);
   doc.text('MODELO DE MATURIDADE IMOBILIÁRIA', M, 28);
   doc.setFontSize(19);
-  ink([243, 243, 247]);
+  ink([255, 255, 255]);
   doc.text('Diagnóstico da sua imobiliária', M, 37);
   y = 58;
 
@@ -117,7 +117,7 @@ export async function downloadMaturityPdf({ name, company, profile, result, answ
   // Nível
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(40);
-  ink(color);
+  ink(PRIMARY);
   doc.text(`Nível ${level}`, M, y + 12);
   const levelW = doc.getTextWidth(`Nível ${level}`);
   doc.setFontSize(14);
@@ -217,8 +217,8 @@ export async function downloadMaturityPdf({ name, company, profile, result, answ
   const actionLines = actions.map((a) => doc.splitTextToSize(a, CW - 22) as string[]);
   const boxH = 12 + 7 + bodyLines.length * 5.2 + 4 + actionLines.reduce((s, l) => s + l.length * 5.2 + 2, 0) + 6;
   ensure(boxH + 4);
-  fill([245, 241, 253]);
-  draw([225, 214, 250]);
+  fill([244, 241, 232]);
+  draw([244, 241, 232]);
   doc.roundedRect(M, y, CW, boxH, 3, 3, 'FD');
   let by = y + 10;
   doc.setFont('helvetica', 'bold');
@@ -320,11 +320,11 @@ export async function downloadMaturityPdf({ name, company, profile, result, answ
       ensure(q.length * 5 + boxH + 6);
       paragraph(s.question, 10, TEXT, 5, M, CW, 'bold');
       y += 1;
-      fill([246, 246, 250]);
+      fill([248, 247, 243]);
       draw(TRACK);
       doc.roundedRect(M, y, colW, boxH, 2, 2, 'FD');
-      fill([245, 241, 253]);
-      draw([225, 214, 250]);
+      fill([244, 241, 232]);
+      draw([244, 241, 232]);
       doc.roundedRect(M + colW + 6, y, colW, boxH, 2, 2, 'FD');
       doc.setFontSize(7.5);
       ink(MUTED);

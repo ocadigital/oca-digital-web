@@ -4,87 +4,43 @@
 @tailwind utilities;
 
 @layer base {
-  :root {
-    /* Dark violet premium theme (permanent) */
-    --background: 240 24% 5%;
-    --foreground: 240 20% 96%;
-
-    --card: 240 20% 8%;
-    --card-foreground: 240 20% 96%;
-
-    --popover: 240 22% 7%;
-    --popover-foreground: 240 20% 96%;
-
-    --primary: 265 90% 66%;
-    --primary-foreground: 240 20% 98%;
-    --primary-glow: 250 95% 72%;
-
-    --secondary: 240 18% 10%;
-    --secondary-foreground: 240 20% 96%;
-
-    --muted: 240 15% 12%;
-    --muted-foreground: 240 10% 68%;
-
-    --accent: 265 90% 66%;
-    --accent-foreground: 240 20% 98%;
-
-    --destructive: 0 72% 55%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 240 15% 16%;
-    --input: 240 15% 14%;
-    --ring: 265 90% 66%;
-
-    --radius: 0.875rem;
-
-    --section-separator: 240 15% 14%;
-    --card-elevated: 240 20% 9%;
-
-    --sidebar-background: 240 24% 5%;
-    --sidebar-foreground: 240 20% 96%;
-    --sidebar-primary: 265 90% 66%;
-    --sidebar-primary-foreground: 240 20% 98%;
-    --sidebar-accent: 240 18% 12%;
-    --sidebar-accent-foreground: 240 20% 96%;
-    --sidebar-border: 240 15% 16%;
-    --sidebar-ring: 265 90% 66%;
-
-    /* Auxiliary tokens */
-    --gradient-primary: linear-gradient(135deg, hsl(265 90% 65%), hsl(220 96% 65%));
-    --gradient-hero-glow: radial-gradient(ellipse 80% 60% at 50% 0%, hsl(265 90% 45% / 0.35), transparent 70%);
-    --gradient-card: linear-gradient(180deg, hsl(240 20% 9%), hsl(240 22% 6%));
-    --shadow-glow: 0 0 40px -8px hsl(265 90% 66% / 0.45);
-    --shadow-card: 0 10px 30px -12px hsl(240 40% 2% / 0.6);
-  }
-
+  /* Brand book v2 (dez/2026): carvão #141414, areia #D0C7AB, casca #6B5436, terra #3B2F22, palha #F4F1E8 */
+  :root,
   .dark {
-    --background: 240 24% 5%;
-    --foreground: 240 20% 96%;
-    --card: 240 20% 8%;
-    --card-foreground: 240 20% 96%;
-    --popover: 240 22% 7%;
-    --popover-foreground: 240 20% 96%;
-    --primary: 265 90% 66%;
-    --primary-foreground: 240 20% 98%;
-    --secondary: 240 18% 10%;
-    --secondary-foreground: 240 20% 96%;
-    --muted: 240 15% 12%;
-    --muted-foreground: 240 10% 68%;
-    --accent: 265 90% 66%;
-    --accent-foreground: 240 20% 98%;
     --destructive: 0 72% 55%;
     --destructive-foreground: 0 0% 100%;
-    --border: 240 15% 16%;
-    --input: 240 15% 14%;
-    --ring: 265 90% 66%;
-    --sidebar-background: 240 24% 5%;
-    --sidebar-foreground: 240 20% 96%;
-    --sidebar-primary: 265 90% 66%;
-    --sidebar-primary-foreground: 240 20% 98%;
-    --sidebar-accent: 240 18% 12%;
-    --sidebar-accent-foreground: 240 20% 96%;
-    --sidebar-border: 240 15% 16%;
-    --sidebar-ring: 265 90% 66%;
+    --radius: 0.875rem;
+    --background: 0 0% 8%;
+    --foreground: 0 0% 100%;
+    --card: 40 8% 11%;
+    --card-foreground: 0 0% 100%;
+    --popover: 40 8% 11%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 45 28% 74%;
+    --primary-foreground: 0 0% 8%;
+    --primary-glow: 45 35% 82%;
+    --secondary: 34 10% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 34 10% 16%;
+    --muted-foreground: 42 14% 75%;
+    --accent: 45 28% 74%;
+    --accent-foreground: 0 0% 8%;
+    --border: 40 10% 22%;
+    --input: 40 10% 24%;
+    --ring: 45 28% 74%;
+    --section-separator: 40 10% 19%;
+    --card-elevated: 40 8% 13%;
+    --gradient-card: linear-gradient(180deg, hsl(40 8% 13%), hsl(40 8% 10%));
+    --shadow-glow: 0 0 0 0 transparent;
+    --shadow-card: 0 10px 30px -12px hsl(0 0% 0% / 0.6);
+    --sidebar-background: 0 0% 8%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 45 28% 74%;
+    --sidebar-primary-foreground: 0 0% 8%;
+    --sidebar-accent: 34 10% 16%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 40 10% 22%;
+    --sidebar-ring: 45 28% 74%;
   }
 }
 
@@ -96,41 +52,84 @@
 
   /* Tema claro (padrão desde 2026-10-13). ?tema=escuro na URL mostra a versão escura antiga na sessão. */
   html.tema-claro {
-    --background: 240 20% 98%;
-    --foreground: 240 28% 10%;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 240 28% 10%;
+    --card-foreground: 0 0% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 240 28% 10%;
-    --primary: 265 78% 55%;
+    --popover-foreground: 0 0% 8%;
+    --primary: 34 33% 32%;
     --primary-foreground: 0 0% 100%;
-    --primary-glow: 255 85% 62%;
-    --secondary: 240 22% 95%;
-    --secondary-foreground: 240 28% 10%;
-    --muted: 240 18% 94%;
-    --muted-foreground: 240 8% 38%;
-    --accent: 265 78% 55%;
+    --primary-glow: 34 33% 42%;
+    --secondary: 45 35% 93%;
+    --secondary-foreground: 0 0% 8%;
+    --muted: 45 25% 91%;
+    --muted-foreground: 36 9% 32%;
+    --accent: 34 33% 32%;
     --accent-foreground: 0 0% 100%;
-    --border: 240 14% 87%;
-    --input: 240 14% 88%;
-    --ring: 265 78% 55%;
-    --section-separator: 240 14% 90%;
+    --border: 42 26% 82%;
+    --input: 42 22% 78%;
+    --ring: 34 33% 32%;
+    --section-separator: 42 26% 86%;
     --card-elevated: 0 0% 100%;
-    --sidebar-background: 240 20% 98%;
-    --sidebar-foreground: 240 28% 10%;
-    --sidebar-accent: 240 18% 94%;
-    --sidebar-accent-foreground: 240 28% 10%;
-    --sidebar-border: 240 14% 87%;
-    --gradient-hero-glow: radial-gradient(ellipse 80% 60% at 50% 0%, hsl(265 90% 70% / 0.18), transparent 70%);
-    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(240 20% 98%));
-    --shadow-glow: 0 0 36px -10px hsl(265 85% 60% / 0.35);
-    --shadow-card: 0 10px 30px -14px hsl(240 30% 20% / 0.18);
+    --sidebar-background: 45 35% 93%;
+    --sidebar-foreground: 0 0% 8%;
+    --sidebar-primary: 34 33% 32%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 45 25% 88%;
+    --sidebar-accent-foreground: 0 0% 8%;
+    --sidebar-border: 42 26% 82%;
+    --sidebar-ring: 34 33% 32%;
+    --gradient-card: linear-gradient(180deg, hsl(0 0% 100%), hsl(45 35% 97%));
+    --shadow-glow: 0 0 0 0 transparent;
+    --shadow-card: 0 10px 30px -14px hsl(31 27% 18% / 0.2);
     color-scheme: light;
   }
-  html.tema-claro .logo-oca { filter: invert(1); }
+
+  /* Faixas escuras dentro do tema claro (topo da home e rodapé) */
+  html.tema-claro .fundo-escuro {
+    --background: 0 0% 8%;
+    --foreground: 0 0% 100%;
+    --card: 40 8% 11%;
+    --card-foreground: 0 0% 100%;
+    --popover: 40 8% 11%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 45 28% 74%;
+    --primary-foreground: 0 0% 8%;
+    --primary-glow: 45 35% 82%;
+    --secondary: 34 10% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 34 10% 16%;
+    --muted-foreground: 42 14% 75%;
+    --accent: 45 28% 74%;
+    --accent-foreground: 0 0% 8%;
+    --border: 40 10% 22%;
+    --input: 40 10% 24%;
+    --ring: 45 28% 74%;
+    --section-separator: 40 10% 19%;
+    --card-elevated: 40 8% 13%;
+    --gradient-card: linear-gradient(180deg, hsl(40 8% 13%), hsl(40 8% 10%));
+    --shadow-glow: 0 0 0 0 transparent;
+    --shadow-card: 0 10px 30px -12px hsl(0 0% 0% / 0.6);
+    color-scheme: dark;
+  }
+
+  /* Prévia do OCA One: o produto mantém o azul dele */
+  .tela-ocaone,
+  html.tema-claro .tela-ocaone {
+    --primary: 218 70% 50%;
+    --primary-foreground: 0 0% 100%;
+  }
+
+  /* Cada logo tem versão para fundo escuro e para fundo claro */
+  .logo-fundo-claro,
+  html.tema-claro .logo-fundo-escuro,
+  html.tema-claro .fundo-escuro .logo-fundo-claro { display: none; }
+  html.tema-claro .logo-fundo-claro,
+  html.tema-claro .fundo-escuro .logo-fundo-escuro { display: block; }
+
   /* Logos de clientes vêm em branco: no tema claro viram silhueta escura */
   html.tema-claro .logo-cliente { filter: brightness(0); }
-  html.tema-claro .grafismo-oca { filter: invert(1); mix-blend-mode: multiply !important; }
 
   html {
     scroll-behavior: smooth;
@@ -162,13 +161,28 @@
     border-color: hsl(var(--primary) / 0.5);
   }
 
-  .btn-gradient {
-    background-color: transparent;
-    background-image: var(--gradient-primary);
-    box-shadow: 0 0 60px -10px hsl(265 90% 65% / 0.5);
-    transition: opacity 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  .btn-marca {
+    background-color: hsl(var(--primary));
+    transition: background-color 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   }
-  .btn-gradient:hover {
-    opacity: 0.9;
+  .btn-marca:hover {
+    background-color: hsl(var(--primary) / 0.88);
+  }
+
+  /* Grafismos do brand book: trama no fundo (8% a 14%) e faixa entre seções (no máximo duas por página) */
+  .trama-oca {
+    background: url(/patterns/trama-areia.svg) center / 200px 150px;
+  }
+  .faixa-oca {
+    height: 24px;
+    background: url(/patterns/faixa-areia.svg) center / 48px 24px repeat-x #141414;
+  }
+
+  .icone-oca {
+    display: inline-block;
+    flex-shrink: 0;
+    background-color: currentColor;
+    -webkit-mask: var(--icone) center / contain no-repeat;
+    mask: var(--icone) center / contain no-repeat;
   }
 }

@@ -1,6 +1,8 @@
 // Conteúdo institucional da OCA usado em /sobre e nas páginas de serviço.
 // Fonte única dos 3 pilares e da metodologia: mude aqui e as duas páginas acompanham.
 
+import type { NomeIconeOca } from '@/components/IconeOca';
+
 export type PilarId = 'processos' | 'captacao' | 'automacao';
 
 export const pilares: { id: PilarId; titulo: string; descricao: string }[] = [
@@ -24,28 +26,28 @@ export const pilares: { id: PilarId; titulo: string; descricao: string }[] = [
   },
 ];
 
-export const metodologia = [
+export const metodologia: { fase: string; icone: NomeIconeOca; descricao: string }[] = [
   {
     fase: 'Descoberta',
-    icone: '🔹',
+    icone: 'canoa',
     descricao:
       'Coletamos dados, analisamos o cenário atual e escutamos o time interno. É o momento de abrir possibilidades, identificar gargalos e entender o comportamento dos leads.',
   },
   {
     fase: 'Definição',
-    icone: '🔸',
+    icone: 'trilha',
     descricao:
       'Com base nos dados, organizamos os aprendizados, identificamos oportunidades e traçamos um diagnóstico estratégico. Aqui é onde as ideias começam a ganhar forma.',
   },
   {
     fase: 'Execução',
-    icone: '🔹',
+    icone: 'machado',
     descricao:
       'Criamos e implementamos soluções práticas, desde ajustes técnicos no site e automações de marketing até campanhas de mídia paga e novos processos comerciais.',
   },
   {
     fase: 'Entrega',
-    icone: '🔸',
+    icone: 'cesto',
     descricao:
       'Validamos, medimos e refinamos. Entregamos relatórios, dashboards e insights contínuos para que a empresa evolua com base em dados e cultura de melhoria contínua.',
   },

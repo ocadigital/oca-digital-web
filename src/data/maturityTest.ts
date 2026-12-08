@@ -145,31 +145,31 @@ export interface LevelInfo {
 export const LEVELS: Record<Level, LevelInfo> = {
   1: {
     name: 'Inicial ou artesanal',
-    color: '#C9AF7D',
+    color: '#D0C7AB',
     description:
       'O sucesso depende do esforço e do talento de cada pessoa. Os registros ficam em cadernos, planilhas e na memória dos corretores, e o dono acumula funções. Se o corretor estrela sai, a operação sente.',
   },
   2: {
     name: 'Gerenciado, com funil básico',
-    color: '#5089FB',
+    color: '#CBB386',
     description:
       'Já existe um CRM registrando captações e contatos, e um funil primário: lead, visita, proposta e fechamento. O processo é repetível e dá para estimar o faturamento do mês seguinte.',
   },
   3: {
     name: 'Definido e padronizado',
-    color: '#9B5AF6',
+    color: '#C49E66',
     description:
       'Todos seguem o mesmo método, seja qual for o corretor. Os papéis são especializados, os processos são documentados e o onboarding é obrigatório. O método pertence à imobiliária.',
   },
   4: {
     name: 'Gerenciado por dados e métricas',
-    color: '#E056FD',
+    color: '#BC884E',
     description:
       'As decisões vêm de números: um painel cruza portais, redes e CRM, e a imobiliária acompanha CAC por canal, vacância, conversão e ROI por portal.',
   },
   5: {
     name: 'Em otimização, com IA',
-    color: '#4DD9E8',
+    color: '#B0703C',
     description:
       'Melhoria contínua, automação e IA sustentam a operação: precificação automatizada, esteira de locação digital, alerta de cancelamento e testes constantes.',
   },

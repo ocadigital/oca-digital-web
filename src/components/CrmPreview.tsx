@@ -1,4 +1,5 @@
 import { Bot, CheckCircle2, LayoutDashboard, Users, Briefcase, CalendarDays, Building2 } from 'lucide-react';
+import { OcaOneBotao, OcaOneLogo } from '@/components/OcaOne';
 import { useParallax } from '@/hooks/use-parallax';
 
 /** Barra cinza no lugar de texto (dados reais nunca aparecem no site). */
@@ -9,7 +10,7 @@ const Sk = ({ w, h = 'h-2.5', className = '' }: { w: string; h?: string; classNa
 const kpis = [
   { rotulo: 'Total de leads', barra: 'bg-muted-foreground/40', nota: 'Portais, site e anúncios' },
   { rotulo: 'Qualificados', barra: 'bg-emerald-500/40', nota: 'Nota acima de 60' },
-  { rotulo: 'No funil', barra: 'bg-blue-500/40', nota: 'Negócios em andamento' },
+  { rotulo: 'No funil', barra: 'bg-primary/40', nota: 'Negócios em andamento' },
   { rotulo: 'Fechados', barra: 'bg-emerald-500/40', nota: 'Chaves entregues' },
   { rotulo: 'Perdidos', barra: 'bg-red-500/40', nota: 'Com o motivo registrado' },
 ];
@@ -55,17 +56,18 @@ const CrmPreview = () => {
       <div
         ref={brilhoRef}
         className="absolute inset-x-0 -top-[20%] -bottom-[20%] pointer-events-none"
-        style={{ background: 'radial-gradient(circle at 75% 45%, hsl(265 90% 55% / 0.12), transparent 55%)' }}
+        style={{ background: 'radial-gradient(circle at 75% 45%, hsl(45 28% 74% / 0.35), transparent 55%)' }}
       />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-12 items-center">
         <div>
+          <OcaOneLogo className="mb-6" />
           <p className="text-sm font-semibold tracking-widest uppercase text-primary mb-2">O que você acompanha</p>
           <h2 className="text-3xl lg:text-4xl font-bold text-foreground mb-4 text-balance">
             Um painel com o comercial inteiro, do lead à chave entregue
           </h2>
           <p className="text-lg text-muted-foreground mb-6">
-            É o CRM que implantamos na sua operação. Você abre e vê de onde vieram os contatos, quem foi atendido e quanto
-            cada canal virou negócio.
+            Este é o OCA One, o sistema da OCA para imobiliárias, que implantamos na sua operação. Você abre e vê de onde
+            vieram os contatos, quem foi atendido e quanto cada canal virou negócio.
           </p>
           <ul className="space-y-3">
             {pontos.map((p) => (
@@ -75,9 +77,12 @@ const CrmPreview = () => {
               </li>
             ))}
           </ul>
+          <div className="mt-8">
+            <OcaOneBotao posicao="home_painel" />
+          </div>
         </div>
 
-        <div className="relative">
+        <div className="tela-ocaone relative">
           <div ref={painelRef}>
             <div
               className="rounded-2xl border border-border bg-card overflow-hidden"
@@ -97,7 +102,7 @@ const CrmPreview = () => {
                 {/* menu lateral */}
                 <aside className="hidden sm:flex flex-col gap-1 w-36 shrink-0 border-r border-border p-3">
                   <div className="flex items-center gap-2 px-1 pb-3">
-                    <img src="/oca-logo-white.webp" alt="" width={333} height={144} className="logo-oca h-6 w-auto" />
+                    <OcaOneLogo className="!h-7 mb-4" />
                   </div>
                   {menu.map(({ icone: Icone, nome, ativo }) => (
                     <div
@@ -132,7 +137,7 @@ const CrmPreview = () => {
                         {origens.map((o) => (
                           <div key={o.nome} className="flex items-center gap-2">
                             <span className="w-14 text-right text-[10px] text-muted-foreground">{o.nome}</span>
-                            <span className="h-2.5 rounded-sm bg-blue-500/80" style={{ width: o.w, maxWidth: 'calc(100% - 4rem)' }} />
+                            <span className="h-2.5 rounded-sm bg-primary/80" style={{ width: o.w, maxWidth: 'calc(100% - 4rem)' }} />
                           </div>
                         ))}
                       </div>

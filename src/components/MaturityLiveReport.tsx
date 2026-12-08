@@ -3,7 +3,7 @@ import { Lock } from 'lucide-react';
 import MaturityRadar from '@/components/MaturityRadar';
 import { LEVELS, computePartial, type Level } from '@/data/maturityTest';
 
-const NEUTRAL = '#9B5AF6';
+const NEUTRAL = '#C49E66';
 
 /** Anima as notas do radar até o valor novo, para o relatório parecer estar sendo montado. */
 function useAnimatedScores(target: (number | null)[]) {
@@ -103,7 +103,7 @@ const MaturityLiveReport = ({ answers, name }: Props) => {
           <p className="text-xs text-muted-foreground">Nível provável até agora</p>
           {info ? (
             <p className="font-semibold text-foreground">
-              <span style={{ color }}>Nível {level}</span> · {info.name}
+              <span className="text-primary">Nível {level}</span> · {info.name}
             </p>
           ) : (
             <p className="font-semibold text-muted-foreground">Aparece após 2 respostas</p>
