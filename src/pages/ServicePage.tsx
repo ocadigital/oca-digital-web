@@ -114,6 +114,30 @@ const ServicePage = () => {
           </ol>
         </section>
 
+        {s.secoes?.map((sec) => (
+          <section key={sec.titulo} className="mb-14">
+            <h2 className="text-2xl font-bold text-foreground mb-4">{sec.titulo}</h2>
+            <div className="space-y-4 max-w-3xl">
+              {sec.paragrafos.map((par) => (
+                <p key={par} className="text-muted-foreground leading-relaxed">{par}</p>
+              ))}
+            </div>
+            {sec.itens && (
+              <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2 mt-6">
+                {sec.itens.map((item) => (
+                  <li key={item.titulo} className="border-t border-border pt-4">
+                    <h3 className="text-lg font-bold text-foreground mb-1">{item.titulo}</h3>
+                    <p className="text-muted-foreground">{item.texto}</p>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {sec.link && (
+              <Link to={sec.link.para} className="inline-block mt-6 font-semibold text-primary hover:underline">{sec.link.texto} →</Link>
+            )}
+          </section>
+        ))}
+
         {s.pilar ? (
           <section className="mb-14">
             <h2 className="text-2xl font-bold text-foreground mb-6">Serviços de marketing imobiliário</h2>
@@ -233,6 +257,7 @@ export const ServicosIndex = () => {
         </p>
         <Link to={`/servicos/${pilar.slug}`} className="group block mb-8">
           <Card className="p-8 border-primary/30 bg-primary/5 group-hover:border-primary/60 transition-colors">
+            {iconeDoServico[pilar.slug] && <IconeOca nome={iconeDoServico[pilar.slug]} size={72} className="!block mb-4" />}
             <p className="text-sm font-semibold text-primary mb-1">Visão geral</p>
             <h2 className="text-2xl font-bold text-foreground mb-2">{pilar.h1}</h2>
             <p className="text-muted-foreground">{pilar.seoDescription}</p>
@@ -243,6 +268,7 @@ export const ServicosIndex = () => {
           {lista.map((s) => (
             <Link key={s.slug} to={`/servicos/${s.slug}`} className="group">
               <Card className="h-full p-6 card-elevated group-hover:border-primary/40 transition-colors">
+                {iconeDoServico[s.slug] && <IconeOca nome={iconeDoServico[s.slug]} size={64} className="!block mb-4" />}
                 <h2 className="text-xl font-bold text-foreground mb-2 group-hover:text-primary">{s.nome}</h2>
                 <p className="text-sm text-muted-foreground mb-3">{s.seoDescription}</p>
                 <p className="text-sm font-semibold text-foreground">{s.preco}</p>

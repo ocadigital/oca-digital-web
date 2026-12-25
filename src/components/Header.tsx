@@ -1,9 +1,12 @@
 
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { irParaSecao } from '@/lib/irParaSecao';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import LogoOca from '@/components/LogoOca';
+import MenuServicos from '@/components/MenuServicos';
+import MenuProduto from '@/components/MenuProduto';
 import { OcaOneLink } from '@/components/OcaOne';
 import { abrirWhatsapp } from '@/lib/whatsapp';
 
@@ -29,20 +32,10 @@ const Header = () => {
     setIsMenuOpen(false);
     
     if (location.pathname !== '/') {
-      // Se não estiver na home, navega para a home e depois faz scroll
       navigate('/');
-      setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
+      window.setTimeout(() => irParaSecao(sectionId), 100);
     } else {
-      // Se já estiver na home, faz scroll direto
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
+      irParaSecao(sectionId);
     }
   };
 
@@ -54,7 +47,7 @@ const Header = () => {
           : `bg-transparent border-b border-transparent ${location.pathname === '/' ? 'fundo-escuro' : ''}`
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="flex items-center">
             <Link to="/">
@@ -65,8 +58,8 @@ const Header = () => {
           <nav className="hidden lg:flex items-center space-x-1">
             <button onClick={() => navigateToSection('inicio')} className="text-sm px-3 py-2 rounded-md text-muted-foreground hover:text-foreground transition-colors">Início</button>
             <Link to="/sobre" className="text-sm px-3 py-2 rounded-md text-muted-foreground hover:text-foreground transition-colors">Sobre Nós</Link>
-            <Link to="/servicos" className="text-sm px-3 py-2 rounded-md text-muted-foreground hover:text-foreground transition-colors">Serviços</Link>
-            <OcaOneLink posicao="menu" className="text-sm px-3 py-2 rounded-md whitespace-nowrap text-muted-foreground hover:text-foreground transition-colors">OCA One</OcaOneLink>
+            <MenuServicos />
+            <MenuProduto />
             <Link to="/blog" className="text-sm px-3 py-2 rounded-md text-muted-foreground hover:text-foreground transition-colors">Blog</Link>
             <Link to="/cases" className="text-sm px-3 py-2 rounded-md text-muted-foreground hover:text-foreground transition-colors">Cases</Link>
             <button onClick={() => navigateToSection('faq')} className="text-sm px-3 py-2 rounded-md text-muted-foreground hover:text-foreground transition-colors">FAQ</button>
@@ -98,7 +91,7 @@ const Header = () => {
               <button onClick={() => navigateToSection('inicio')} className="block px-3 py-2 text-foreground w-full text-left">Início</button>
               <Link to="/sobre" className="block px-3 py-2 text-foreground" onClick={() => setIsMenuOpen(false)}>Sobre Nós</Link>
               <Link to="/servicos" className="block px-3 py-2 text-foreground" onClick={() => setIsMenuOpen(false)}>Serviços</Link>
-              <OcaOneLink posicao="menu" className="block px-3 py-2 text-foreground" onClick={() => setIsMenuOpen(false)}>OCA One</OcaOneLink>
+              <OcaOneLink posicao="menu" className="block px-3 py-2 text-foreground" onClick={() => setIsMenuOpen(false)}>Produto</OcaOneLink>
               <Link to="/blog" className="block px-3 py-2 text-foreground" onClick={() => setIsMenuOpen(false)}>Blog</Link>
               <Link to="/cases" className="block px-3 py-2 text-foreground" onClick={() => setIsMenuOpen(false)}>Cases</Link>
               <button onClick={() => navigateToSection('faq')} className="block px-3 py-2 text-foreground w-full text-left">FAQ</button>

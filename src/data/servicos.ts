@@ -2,6 +2,13 @@
 // o middleware (HTML inicial, schema) e o sitemap leem daqui.
 // Regras de texto: pt-BR, "nós", sem travessão, sem número que não esteja nos cases.
 
+export interface SecaoServico {
+  titulo: string;
+  paragrafos: string[];
+  itens?: { titulo: string; texto: string }[];
+  link?: { para: string; texto: string };
+}
+
 export interface ServicoPagina {
   slug: string;
   /** valor enviado no formulário do modal (mesmo do card da home) */
@@ -14,6 +21,8 @@ export interface ServicoPagina {
   paraQuem: string[];
   problema: { titulo: string; texto: string };
   comoFunciona: { etapa: string; texto: string }[];
+  /** conteúdo aprofundado, exibido depois de "Como funciona" */
+  secoes?: SecaoServico[];
   entregas: string[];
   prazo: string;
   preco: string;
@@ -522,6 +531,54 @@ export const servicos: ServicoPagina[] = [
       { etapa: 'Vendas', texto: 'Remarketing, sequência de e-mails e acompanhamento do custo por lead e por venda.' },
       { etapa: 'Estoque e pós-venda', texto: 'Campanhas para as unidades restantes e comunicação com quem já comprou.' },
     ],
+    secoes: [
+      {
+        titulo: 'Um lançamento por dentro: SUNCLUB Campeche',
+        paragrafos: [
+          'A Santa Ilha Imobiliária precisava montar em 4 semanas, praticamente do zero, a operação digital de pré-lançamento do SUNCLUB Campeche Beach Residence, em Florianópolis, com pouca verba de mídia. Nas primeiras semanas preparamos hotsite, conteúdo, vídeos e campanhas, e a captação se concentrou na última.',
+          'O investimento total foi de R$ 7.514,32. A Santa Ilha terminou como a segunda imobiliária que mais vendeu unidades do empreendimento.',
+        ],
+        itens: [
+          { titulo: '173 leads em 1 semana', texto: '136 pelo formulário da página, 31 pelo formulário do Facebook e do Instagram e 6 por resposta ao e-mail.' },
+          { titulo: 'R$ 43,44 por lead', texto: 'Com todos os custos da campanha na conta, além da mídia.' },
+          { titulo: '7.167 visitantes na página', texto: 'Cerca de 2 em cada 100 visitantes preencheram o formulário da página.' },
+          { titulo: '106 mil pessoas alcançadas', texto: 'Google, YouTube, Facebook, Instagram, e-mail marketing e uma matéria na imprensa do bairro.' },
+        ],
+        link: { para: '/cases/santa-ilha-sunclub-campeche', texto: 'Ver o case completo do SUNCLUB' },
+      },
+      {
+        titulo: 'O que precisa estar pronto antes do primeiro anúncio',
+        paragrafos: [
+          'Quando a campanha começa, cada falha custa lead. Por isso conferimos estes pontos antes de liberar a verba.',
+        ],
+        itens: [
+          { titulo: 'Registro da incorporação', texto: 'Pela Lei 4.591/64, as unidades só podem ser negociadas depois do registro da incorporação no cartório. Antes disso a comunicação informa e reúne interessados, e o jurídico da incorporadora valida cada peça.' },
+          { titulo: 'Página testada no celular', texto: 'Localização, plantas, diferenciais, previsão de entrega e um formulário curto, já enviando o contato para o CRM.' },
+          { titulo: 'Origem de cada lead', texto: 'Pixel, GA4 e links identificados por campanha, para comparar canais pelo que virou visita e proposta.' },
+          { titulo: 'Regra de distribuição', texto: 'Quem atende, em quanto tempo e para quem o lead vai se ninguém responder. Vale para a equipe própria e para as imobiliárias parceiras.' },
+          { titulo: 'Primeira mensagem pronta', texto: 'Uma resposta que tira a dúvida do cliente e pergunta o que ele procura, antes de pedir dados.' },
+          { titulo: 'Material do corretor', texto: 'Tabela, plantas, imagens e respostas para as objeções mais comuns no mesmo lugar.' },
+        ],
+      },
+      {
+        titulo: 'Quanto lead se perde no atendimento',
+        paragrafos: [
+          'Em novembro de 2026 mandamos mensagem para 35 imobiliárias da Grande Florianópolis como um comprador comum, em 36 conversas sobre venda e locação. 7 ficaram sem nenhuma resposta e só 10 perguntaram o que o cliente procurava. Em 5 o contato foi encaminhado para um corretor, que não apareceu em 48 horas.',
+          'O teste não foi feito com lançamentos e a amostra é pequena, mas o risco é o mesmo, com a diferença de que no lançamento os contatos chegam juntos e a verba já foi gasta. Por isso o atendimento entra no plano desde o começo.',
+        ],
+        link: { para: '/relatorio-atendimento', texto: 'Ver o relatório das 35 imobiliárias' },
+      },
+      {
+        titulo: 'Quais números acompanhar em cada fase',
+        paragrafos: ['O custo por lead sozinho engana, porque lead barato que não visita não vende unidade. Olhamos um número principal por fase.'],
+        itens: [
+          { titulo: 'Pré-lançamento', texto: 'Interessados cadastrados, custo por cadastro e quantos informaram perfil e faixa de preço.' },
+          { titulo: 'Lançamento', texto: 'Tempo até a primeira resposta e quantos leads viraram visita ou atendimento no plantão.' },
+          { titulo: 'Vendas', texto: 'Propostas, vendas e custo por venda em cada canal.' },
+          { titulo: 'Estoque', texto: 'Procura por tipo de unidade, para a campanha falar das que ainda estão disponíveis.' },
+        ],
+      },
+    ],
     entregas: [
       'Landing page ou site do empreendimento',
       'Campanhas no Google, no Facebook e no Instagram',
@@ -541,6 +598,14 @@ export const servicos: ServicoPagina[] = [
       {
         pergunta: 'Vocês trabalham junto com a imobiliária parceira?',
         resposta: 'Sim. Configuramos a distribuição dos leads para a equipe própria e para as imobiliárias parceiras, com a origem de cada contato registrada.',
+      },
+      {
+        pergunta: 'Quanto investir em marketing para um lançamento imobiliário?',
+        resposta: 'Depende do número de unidades, do valor de venda e do prazo. Como referência real, a campanha do SUNCLUB Campeche teve investimento total de R$ 7.514,32 e trouxe 173 leads. Para o seu caso, partimos da meta de vendas e calculamos quantas visitas e quantos leads são necessários.',
+      },
+      {
+        pergunta: 'Posso anunciar antes do registro da incorporação?',
+        resposta: 'A venda das unidades só pode acontecer depois do registro da incorporação no cartório, conforme a Lei 4.591/64. Antes disso, o que pode ser comunicado deve ser validado pelo jurídico da incorporadora.',
       },
       {
         pergunta: 'Qual foi o resultado do SUNCLUB Campeche?',

@@ -30,6 +30,9 @@ const FeaturedCases = () => {
                 <div className="aspect-video bg-muted overflow-hidden">
                   <img
                     src={caseStudy.coverImage}
+                    srcSet={`${caseStudy.coverImage.replace('.webp', '-640.webp')} 640w, ${caseStudy.coverImage} 1200w`}
+                    sizes="(min-width: 768px) 45vw, 92vw"
+                    loading="lazy"
                     alt={caseStudy.title}
                     width={1200}
                     height={670}

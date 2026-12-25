@@ -1,12 +1,7 @@
 
 import { Suspense, lazy } from "react";
 import { Toaster } from "@/components/ui/toaster";
-import { Toaster as Sonner } from "@/components/ui/sonner";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import { AuthProvider } from "./contexts/AuthContext";
-import ProtectedRoute from "./components/admin/ProtectedRoute";
 import Index from "./pages/Index";
 import RelatorioCard from "./components/RelatorioCard";
 import AdminSemAnalytics from "./components/AdminSemAnalytics";
@@ -26,13 +21,13 @@ const Diagnostico = lazy(() => import("./pages/Diagnostico"));
 const RelatorioAtendimento = lazy(() => import("./pages/RelatorioAtendimento"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
+const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
+const ProtectedRoute = lazy(() => import("./components/admin/ProtectedRoute"));
 const Login = lazy(() => import("./pages/admin/Login"));
 const PostsList = lazy(() => import("./pages/admin/PostsList"));
 const PostEditor = lazy(() => import("./pages/admin/PostEditor"));
 const Prospeccao = lazy(() => import("./pages/admin/Prospeccao"));
 const Conversoes = lazy(() => import("./pages/admin/Conversoes"));
-
-const queryClient = new QueryClient();
 
 const RouteFallback = () => (
   <div className="min-h-screen flex items-center justify-center bg-background">
@@ -41,12 +36,9 @@ const RouteFallback = () => (
 );
 
 const App = () => (
-  <QueryClientProvider client={queryClient}>
-    <TooltipProvider>
+  <>
       <Toaster />
-      <Sonner />
       <BrowserRouter>
-        <AuthProvider>
           <Suspense fallback={<RouteFallback />}>
             <Routes>
               <Route path="/" element={<Index />} />
@@ -68,6 +60,7 @@ const App = () => (
               <Route path="/termos-de-uso" element={<TermsOfService />} />
 
               {/* Admin Routes */}
+              <Route element={<AdminLayout />}>
               <Route path="/admin/login" element={<Login />} />
               <Route path="/admin/posts" element={
                 <ProtectedRoute>
@@ -97,16 +90,16 @@ const App = () => (
                 </ProtectedRoute>
               } />
 
+              </Route>
+
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
           <RelatorioCard />
           <AdminSemAnalytics />
-        </AuthProvider>
       </BrowserRouter>
-    </TooltipProvider>
-  </QueryClientProvider>
+  </>
 );
 
 export default App;

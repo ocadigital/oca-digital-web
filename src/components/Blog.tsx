@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { useEffect, useState } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { buscar } from '@/lib/supabaseRest';
 import { logError } from '@/lib/logger';
 
 interface BlogPost {
@@ -28,15 +28,11 @@ const Blog = () => {
 
   const fetchLatestPosts = async () => {
     try {
-      const { data, error } = await supabase
-        .from('blog_posts')
-        .select('id, title, slug, excerpt, image, created_at, author, category, tags, read_time')
-        .eq('published', true)
-        .order('created_at', { ascending: false })
-        .limit(2);
-
-      if (error) throw error;
-      setPosts(data || []);
+      setPosts(
+        await buscar<BlogPost>(
+          'blog_posts?select=id,title,slug,excerpt,image,created_at,author,category,tags,read_time&published=eq.true&order=created_at.desc&limit=2',
+        ),
+      );
     } catch (error) {
       logError('Error fetching posts:', error);
     } finally {
@@ -102,6 +98,9 @@ const Blog = () => {
                 <img 
                   src={post.image} 
                   alt={post.title}
+                  loading="lazy"
+                  width={1200}
+                  height={675}
                   className="w-full h-full object-cover"
                 />
                 <div className="absolute top-4 left-4">

@@ -9,7 +9,7 @@ import { trackSiteEvent } from '@/lib/formProgress';
 const WHATSAPP = linkWhatsapp('fundador');
 
 const provas = [
-  { valor: '3 imobiliárias', texto: 'onde cuidei do marketing por dentro: Brognoli, Buzz e Santa Ilha' },
+  { valor: '3 imobiliárias e uma incorporadora', texto: 'onde cuidei do marketing por dentro: Brognoli, Buzz, Santa Ilha e Yes Empreendimentos' },
   { valor: '+1,1 mi', texto: 'visualizações num vídeo da websérie Vida Independente, sem mídia paga' },
   { valor: 'Blindagem', texto: 'de Processos, método que levo em palestras e mentorias para agências' },
 ];
@@ -68,7 +68,7 @@ const Founder = ({ id = 'sobre', mostrarHistoria = true }: { id?: string; mostra
         <dl className="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-8">
           {provas.map((p) => (
             <div key={p.valor} className="rounded-xl border border-border bg-card p-4">
-              <dt className="text-2xl font-bold text-primary">{p.valor}</dt>
+              <dt className="text-2xl md:text-xl font-bold text-primary leading-tight">{p.valor}</dt>
               <dd className="text-sm text-muted-foreground mt-1">{p.texto}</dd>
             </div>
           ))}

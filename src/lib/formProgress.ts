@@ -1,13 +1,8 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { supabase } from '@/integrations/supabase/client';
+import { rpc } from '@/lib/supabaseRest';
 
 // Progressive profiling dos formulários de contato e de serviço, e eventos do funil do site.
 // Tudo é "melhor esforço": se a rede ou o banco falhar, o formulário segue funcionando normalmente.
-
-type Rpc = (fn: string, args: Record<string, unknown>) => Promise<{ data: unknown; error: { message: string } | null }>;
-const rpcRaw = supabase.rpc.bind(supabase) as unknown as Rpc;
-// o retorno do supabase-js é um "thenable" sem .catch: embrulha numa Promise de verdade
-const rpc: Rpc = (fn, args) => Promise.resolve(rpcRaw(fn, args));
 
 export const readAttribution = () => {
   const p = new URLSearchParams(window.location.search);

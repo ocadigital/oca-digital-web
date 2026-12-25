@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } f
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { supabase } from '@/integrations/supabase/client';
+import { carregarSupabase } from '@/lib/supabaseRest';
 import { logError } from '@/lib/logger';
 import { trackSiteEvent, useFormProgress } from '@/lib/formProgress';
 
@@ -81,6 +81,7 @@ const ServiceLeadModal = ({ servico, onClose }: Props) => {
     setEnviando(true);
     setFalha('');
     try {
+      const supabase = await carregarSupabase();
       const { error } = await supabase.functions.invoke('send-contact-email', {
         body: {
           form: 'servico_card',

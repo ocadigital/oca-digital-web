@@ -2,6 +2,7 @@ import LogoOca from '@/components/LogoOca';
 import { useParallax } from '@/hooks/use-parallax';
 import { Facebook, Instagram, Linkedin, Youtube } from 'lucide-react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
+import { irParaSecao } from '@/lib/irParaSecao';
 import { OcaOneLink } from '@/components/OcaOne';
 
 const Footer = () => {
@@ -12,17 +13,9 @@ const Footer = () => {
   const navigateToSection = (sectionId: string) => {
     if (location.pathname !== '/') {
       navigate('/');
-      setTimeout(() => {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
-        }
-      }, 100);
+      window.setTimeout(() => irParaSecao(sectionId), 100);
     } else {
-      const element = document.getElementById(sectionId);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
+      irParaSecao(sectionId);
     }
   };
   return (

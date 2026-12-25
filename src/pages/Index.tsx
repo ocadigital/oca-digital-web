@@ -1,21 +1,14 @@
 
+import { Suspense, lazy } from 'react';
 import { Helmet } from 'react-helmet';
 import Header from '@/components/Header';
 import Hero from '@/components/Hero';
 import Clients from '@/components/Clients';
-import Services from '@/components/Services';
-import ProcessoLead from '@/components/ProcessoLead';
-import CrmPreview from '@/components/CrmPreview';
-import DiagnosticSection from '@/components/DiagnosticSection';
-import MaturityTestCta from '@/components/MaturityTestCta';
-import Founder from '@/components/Founder';
-import Testimonials from '@/components/Testimonials';
-import FeaturedCases from '@/components/FeaturedCases';
-import Blog from '@/components/Blog';
-import FAQ from '@/components/FAQ';
-import Contact from '@/components/Contact';
-import Footer from '@/components/Footer';
 import { useTrackVisit } from '@/lib/formProgress';
+
+// O rodapé vem junto para não aparecer antes das seções.
+const HomeAbaixo = lazy(() => import('@/components/HomeAbaixo'));
+const Footer = lazy(() => import('@/components/Footer'));
 
 const Index = () => {
   useTrackVisit();
@@ -42,19 +35,13 @@ const Index = () => {
         <main>
           <Hero />
           <Clients />
-          <Services />
-          <ProcessoLead />
-          <CrmPreview />
-          <DiagnosticSection />
-          <MaturityTestCta />
-          <Founder />
-          <Testimonials />
-          <FeaturedCases />
-          <Blog />
-          <FAQ />
-          <Contact />
+          <Suspense fallback={<div className="min-h-screen" />}>
+            <HomeAbaixo />
+          </Suspense>
         </main>
-        <Footer />
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
       </div>
     </>
   );

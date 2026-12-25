@@ -7,6 +7,7 @@ import VideoLoop from '@/components/VideoLoop';
 const HeroMotion = () => (
   <VideoLoop
     base="/motion/hero-fluxo-lead-v3"
+    prioridade
     width={900}
     height={900}
     label="Animação: leads do Instagram, Google, portais e WhatsApp entram no CRM com a origem rastreada, recebem um lead score e viram visita agendada."

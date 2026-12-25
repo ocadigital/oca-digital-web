@@ -2,7 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { supabase } from '@/integrations/supabase/client';
+import { carregarSupabase } from '@/lib/supabaseRest';
 import { useToast } from '@/hooks/use-toast';
 import { logError } from '@/lib/logger';
 import { trackSiteEvent, useFormProgress } from '@/lib/formProgress';
@@ -59,6 +59,7 @@ const ContactForm = () => {
     setIsSubmitting(true);
 
     try {
+      const supabase = await carregarSupabase();
       const { data, error } = await supabase.functions.invoke('send-contact-email', {
         body: {
           form: 'contact_form',

@@ -2,21 +2,23 @@ import type { AnchorHTMLAttributes } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { linkOcaOne, registrarCliqueOcaOne, type PosicaoOcaOne } from '@/lib/ocaOne';
+import { linkOcaOne, registrarCliqueOcaOne, type ModuloOcaOne, type PosicaoOcaOne } from '@/lib/ocaOne';
 
 interface OcaOneLinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   posicao: PosicaoOcaOne;
+  /** Vai direto para a página do módulo. */
+  modulo?: ModuloOcaOne;
 }
 
 /** Link para ocaone.com.br em nova aba, com a posição identificada. */
-export const OcaOneLink = ({ posicao, onClick, children, ...props }: OcaOneLinkProps) => (
+export const OcaOneLink = ({ posicao, modulo, onClick, children, ...props }: OcaOneLinkProps) => (
   <a
     {...props}
-    href={linkOcaOne(posicao)}
+    href={linkOcaOne(posicao, modulo)}
     target="_blank"
     rel="noopener"
     onClick={(e) => {
-      registrarCliqueOcaOne(posicao);
+      registrarCliqueOcaOne(posicao, modulo);
       onClick?.(e);
     }}
   >
